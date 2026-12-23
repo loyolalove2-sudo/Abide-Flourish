@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { BookmarkRibbon, RibbonColorId } from '../types/journal';
 import { formatReadableDate } from '../utils/dates2027';
+import { PWAInstallButton } from './PWAInstallButton';
 
 const COVER_IMAGE_SRC = '/src/assets/images/journal_cover_linen_1798045090384.jpg';
 
@@ -194,6 +195,10 @@ export function CoverView({
             >
               Daily Verse Reminder
             </button>
+          </div>
+
+          <div className="mt-3">
+            <PWAInstallButton variant="cover" />
           </div>
 
           {/* Quick Ribbon Jump List */}

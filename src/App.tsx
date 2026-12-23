@@ -39,6 +39,7 @@ import { WritingPage } from './components/WritingPage';
 import { DoodlePage, DoodlePageHandle } from './components/DoodlePage';
 import { Drawers } from './components/Drawers';
 import { VerseNotificationBanner } from './components/VerseNotificationBanner';
+import { OfflineIndicator } from './components/OfflineIndicator';
 
 function getBrowserNotificationPermission(): NotificationPermission | 'unsupported' {
   if (typeof window === 'undefined' || !('Notification' in window)) return 'unsupported';
@@ -643,6 +644,9 @@ export default function App() {
         onAddFavoriteVerse={handleAddFavoriteVerse}
         onRemoveFavoriteVerse={handleRemoveFavoriteVerse}
       />
+
+      {/* Offline Status Notice */}
+      <OfflineIndicator />
 
       {/* Quiet Toast Feedback */}
       {toast && (

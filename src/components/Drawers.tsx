@@ -28,6 +28,7 @@ import {
   MONTH_SHORT_NAMES,
   WEEKDAY_SHORT,
 } from '../utils/dates2027';
+import { PWAInstallButton } from './PWAInstallButton';
 
 const RIBBON_SWATCH: Record<RibbonColorId, string> = {
   espresso: 'bg-[#4E3427]',
@@ -515,6 +516,19 @@ export function Drawers({
                     ))}
                   </ul>
                 )}
+              </div>
+
+              {/* Install App on Android Tablet / Phone */}
+              <div className="pt-5 border-t border-[#E6DDD1]">
+                <h3 className="font-display text-xl font-medium text-[#3A241A]">
+                  Use as an Installed App
+                </h3>
+                <p className="font-body text-xs text-[#785B4C] mt-1 leading-relaxed">
+                  Download Abide &amp; Flourish to your Android tablet or phone home screen for full-screen offline journaling.
+                </p>
+                <div className="mt-3">
+                  <PWAInstallButton variant="subtle" />
+                </div>
               </div>
             </div>
           )}
