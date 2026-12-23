@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Lora", Georgia, "Times New Roman", serif;
+
+  --color-linen: #f3ede4;
+  --color-linen-deep: #e8dfd2;
+  --color-paper: #fbf8f4;
+  --color-paper-soft: #f6f1ea;
+  --color-sand: #eae1d4;
+  --color-rule: #d8ccc0;
+  --color-rule-soft: #e6ddd1;
+  --color-ink: #3a241a;
+  --color-ink-soft: #5c3f31;
+  --color-ink-muted: #785b4c;
+  --color-gold: #a68145;
+  --color-gold-soft: #c9ab73;
+  --color-rose-taupe: #8f6b63;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-linen);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile woven desk background with graceful solid fallback */
+.desk-surface {
+  background-color: var(--color-linen);
+  background-image:
+    linear-gradient(180deg, rgba(243, 237, 228, 0.72), rgba(232, 223, 210, 0.78)),
+    url("/src/assets/images/linen_desk_texture_1798045091039.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Subtle paper grain & book gutter shading */
+.journal-spread-shadow {
+  box-shadow:
+    0 24px 60px -28px rgba(58, 36, 26, 0.24),
+    0 6px 18px -8px rgba(58, 36, 26, 0.12),
+    inset 0 0 0 1px rgba(216, 204, 192, 0.85);
+}
+
+.journal-cover-shadow {
+  box-shadow:
+    0 32px 72px -20px rgba(58, 36, 26, 0.34),
+    0 12px 28px -12px rgba(58, 36, 26, 0.22),
+    inset 14px 0 22px -12px rgba(58, 36, 26, 0.2),
+    inset -2px 0 0 rgba(255, 250, 242, 0.55);
+}
+
+.journal-gutter-left {
+  background-image: linear-gradient(
+    to left,
+    rgba(92, 63, 49, 0.08) 0%,
+    rgba(92, 63, 49, 0.03) 22px,
+    rgba(251, 248, 244, 0) 56px
+  );
+}
+
+.journal-gutter-right {
+  background-image: linear-gradient(
+    to right,
+    rgba(92, 63, 49, 0.08) 0%,
+    rgba(92, 63, 49, 0.03) 22px,
+    rgba(251, 248, 244, 0) 56px
+  );
+}
+
+/* Doodle canvas paper backings (rendered behind transparent drawing canvas) */
+.paper-backing-blank {
+  background-color: #fbf8f4;
+}
+
+.paper-backing-dotted {
+  background-color: #fbf8f4;
+  background-image: radial-gradient(rgba(120, 91, 76, 0.28) 1.15px, transparent 1.15px);
+  background-size: 24px 24px;
+  background-position: 12px 12px;
+}
+
+.paper-backing-lined {
+  background-color: #fbf8f4;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(196, 180, 162, 0.45) 31px,
+    rgba(196, 180, 162, 0.45) 32px
+  );
+  background-position: 0 18px;
+}
+
+/* Quiet journal writing lines */
+.writing-line-input {
+  background-color: transparent;
+  border-bottom: 1px solid var(--color-rule-soft);
+  transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.writing-line-input:focus {
+  border-bottom-color: var(--color-gold);
+  outline: none;
+}
+
+/* Satin ribbon texture and swallowtail bottom notch */
+.ribbon-tail {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  box-shadow:
+    inset -3px 0 8px rgba(0, 0, 0, 0.14),
+    inset 3px 0 8px rgba(255, 255, 255, 0.16),
+    0 6px 12px -4px rgba(58, 36, 26, 0.28);
+}
+
+.ribbon-peek {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  box-shadow:
+    inset -2px 0 6px rgba(0, 0, 0, 0.14),
+    inset 2px 0 6px rgba(255, 255, 255, 0.16),
+    0 4px 10px -2px rgba(58, 36, 26, 0.24);
+}
+
+/* Custom warm-toned subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 91, 76, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(92, 63, 49, 0.44);
+}
+
+/* Gentle compositor-only reveal transitions */
+@keyframes pageSettle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-settle {
+  animation: pageSettle 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-settle {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
